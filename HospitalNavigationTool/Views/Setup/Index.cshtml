@@ -1,0 +1,41 @@
+﻿@* In /Views/Setup/Index.cshtml *@
+
+@{
+    ViewData["Title"] = "Initial Application Setup";
+}
+
+<h1>Initial Setup</h1>
+<p>
+    Provide a name for the JSON file and choose whether to start with a
+    pre-defined template or from scratch.
+</p>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Save" asp-controller="Setup" method="post">
+            <div class="form-group mb-3">
+                <label for="fileName" class="form-label">JSON File Name</label>
+                <input name="fileName" class="form-control" placeholder="wizard-data.json" />
+            </div>
+
+            @* Radio buttons for the choice *@
+            <div class="form-group mb-3">
+                <label class="form-label">Setup Option</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="setupType" id="templateOption" value="template" checked />
+                    <label class="form-check-label" for="templateOption">
+                        Start withe the default template (recommended)
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="setupType" id="scratchOption" value="scratch" />
+                    <label class="form-check-label" for="scratchOption">
+                        Start from scratch with an empty file
+                    </label>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Configuration</button>
+        </form>
+    </div>
+</div>

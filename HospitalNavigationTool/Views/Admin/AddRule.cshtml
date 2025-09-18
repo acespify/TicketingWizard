@@ -1,0 +1,32 @@
+﻿@model HospitalNavigationTool.Models.RedirectionRule
+
+@{
+    ViewData["Title"] = "Add New Redirection Rule";
+}
+
+<div class="admin-container">
+    <h2 class="main-content-title">Add New Rule</h2>
+    <p class="lead mb-4">Create a new redirection rule for a department.</p>
+
+    <div class="card admin-card">
+        <div class="card-body">
+            <form asp-action="AddRule" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label asp-for="Department" class="form-label">Department Name</label>
+                    <input asp-for="Department" class="form-control" placeholder="e.g., IT-Networking" />
+                    <span asp-validation-for="Department" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="DestinationURL" class="form-label">Destination URL</label>
+                    <input asp-for="DestinationURL" class="form-control" placeholder="https://example.com/portal" />
+                    <span asp-validation-for="DestinationURL" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-success">Create Rule</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

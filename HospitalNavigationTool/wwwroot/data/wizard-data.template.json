@@ -1,0 +1,78 @@
+{{
+  "Questions": [
+    {
+      "Id": 1,
+      "Text": "What is the primary category of your request?",
+      "Options": [
+        {
+          "Id": 101,
+          "Text": "Technical & IT Support",
+          "NextQuestionId": 2,
+          "Department": null
+        },
+        {
+          "Id": 102,
+          "Text": "Facilities & Maintenance",
+          "NextQuestionId": 3,
+          "Department": null
+        }
+      ],
+      "ImageUrl": "https://placehold.co/600x300/CCCCCC/FFFFFF?text=Category"
+    },
+    {
+      "Id": 2,
+      "Text": "What type of technical issue are you experiencing?",
+      "Options": [
+        {
+          "Id": 201,
+          "Text": "Account or Password Problems",
+          "NextQuestionId": 0,
+          "Department": "AccountSupport"
+        },
+        {
+          "Id": 202,
+          "Text": "Hardware Malfunction (Computer, Printer)",
+          "NextQuestionId": 0,
+          "Department": "HardwareSupport"
+        }
+      ],
+      "ImageUrl": "https://placehold.co/600x300/003366/FFFFFF?text=IT+Support"
+    },
+    {
+      "Id": 3,
+      "Text": "What type of facility issue is it?",
+      "Options": [
+        {
+          "Id": 301,
+          "Text": "Plumbing or Electrical Issue",
+          "NextQuestionId": 0,
+          "Department": "Maintenance"
+        },
+        {
+          "Id": 302,
+          "Text": "General Building Repair",
+          "NextQuestionId": 0,
+          "Department": "Maintenance"
+        }
+      ],
+      "ImageUrl": "https://placehold.co/600x300/660000/FFFFFF?text=Facilities"
+    }
+  ],
+  "Rules": [
+    {
+      "RuleID": 1,
+      "DestinationURL": "https://support.example.com/accounts",
+      "Department": "AccountSupport"
+    },
+    {
+      "RuleID": 2,
+      "DestinationURL": "https://support.example.com/hardware",
+      "Department": "HardwareSupport"
+    },
+    {
+      "RuleID": 3,
+      "DestinationURL": "https://facilities.example.com/work-order",
+      "Department": "Maintenance"
+    }
+  ]
+}

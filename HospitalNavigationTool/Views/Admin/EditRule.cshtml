@@ -1,0 +1,33 @@
+﻿@model HospitalNavigationTool.Models.RedirectionRule
+
+@{
+    ViewData["Title"] = "Edit Redirection Rule";
+}
+
+<div class="admin-container">
+    <h2 class="main-content-title">Edit Rule for '@Model.Department'</h2>
+    <p class="lead mb-4">Update the destination URL for the selected department.</p>
+
+    <div class="card admin-card">
+        <div class="card-body">
+            <form asp-action="EditRule" method="post">
+
+                <!-- This hidden field is crucial to identify which rule is being updated. -->
+                <input type="hidden" asp-for="Department" />
+
+                <div class="mb-3">
+                    <label asp-for="Department" class="form-label">Department</label>
+                    <input asp-for="Department" class="form-control" readonly />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="DestinationURL" class="form-label">Destination URL</label>
+                    <input asp-for="DestinationURL" class="form-control" />
+                    <span asp-validation-for="DestinationURL" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

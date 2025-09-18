@@ -1,0 +1,300 @@
+/* General Body and HTML Styling */
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px; /* Match footer height */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #333;
+}
+
+/* Header/Navbar Styling */
+.navbar-brand {
+    font-weight: 600;
+    color: #008080; /* Changed from #003366 */
+}
+
+.nav-link {
+    color: #555;
+    font-weight: 500;
+}
+
+    .nav-link:hover {
+        color: #008080; /* Changed from #0056b3 */
+    }
+
+/* Footer Styling */
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px; /* Vertically center the text */
+    background-color: #008080; /* Changed from #003366 */
+    color: #FF7F50 !important;
+}
+
+/* ==========================================================================
+   Support Wizard Styles
+   ========================================================================== */
+
+.wizard-container .main-content-title {
+    color: #333;
+    font-weight: 300;
+}
+
+/* This is the main card container, which gets the shadow */
+.wizard-container .question-card-wrapper {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden; /* Important for keeping the image corners rounded */
+    margin-bottom: 2rem;
+    /* This is the key for the shadow */
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.1), 0 6px 20px 0 rgba(0,0,0,0.1);
+    border: 1px solid #ddd;
+}
+
+.wizard-container .card-img-top {
+    width: 100%;
+    height: auto;
+}
+
+.wizard-container .question-card-body {
+    padding: 1.5rem 2rem;
+    background-color: #f8f9fa;
+}
+
+.wizard-container .question-text {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #008080; /* Changed from #003366 */
+    text-align: center;
+}
+
+.wizard-container .answer-buttons-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem; /* Adds space between buttons */
+}
+
+.wizard-container .btn-answer {
+    background-color: #008080; /* Changed from #003366 */
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+    .wizard-container .btn-answer:hover {
+        background-color: #006a6a; /* Changed from #004488 */
+        transform: translateY(-2px);
+    }
+/* ==========================================================================
+   Admin Dashboard Styles
+   ========================================================================== */
+
+.admin-container .main-content-title {
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 1rem;
+}
+
+/* All rules are now prefixed with .admin-container to prevent style leaks */
+.admin-container .admin-card {
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+    .admin-container .admin-card .card-header {
+        background-color: #f8f9fa;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .admin-container .admin-card .card-header h3 {
+            margin-bottom: 0;
+            font-size: 1.25rem;
+            font-weight: 500;
+        }
+
+.admin-container table th {
+    font-weight: 600;
+}
+/* ==========================================================================
+   Wizard Reset Link Style
+   ========================================================================== */
+
+.wizard-reset-link {
+    font-size: 0.9rem;
+    color: #6c757d; /* A muted grey color */
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+    .wizard-reset-link:hover {
+        color: #008080; /* Changed from #0056b3 */
+        text-decoration: underline;
+    }
+
+/* Header/Navbar Styling */
+.navbar-brand {
+    font-weight: 600;
+}
+
+
+.navbar-custom-blue {
+    background-color: #008080; /* Changed from #003366 */
+}
+
+    .navbar-custom-blue .navbar-brand,
+    .navbar-custom-blue .nav-link {
+        color: #ffffff;
+    }
+
+        .navbar-custom-blue .nav-link:hover {
+            color: #d4d4d4; /* A slightly off-white for hover */
+        }
+
+
+.nav-link {
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   Intranet Home Page Styles
+   ========================================================================== */
+
+.intranet-home .slider-card {
+    border: 1px solid #ddd;
+}
+
+.intranet-home .news-list .list-group-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.intranet-home .news-list a {
+    text-decoration: none;
+    color: #008080; /* Changed from #0056b3 */
+    font-weight: 500;
+}
+
+    .intranet-home .news-list a:hover {
+        text-decoration: underline;
+    }
+
+.intranet-home .news-date {
+    color: #6c757d;
+    font-size: 0.8rem;
+}
+
+.intranet-home .shout-out-link {
+    font-weight: bold;
+    color: #008080; /* Changed from #003366 */
+}
+
+.intranet-home .icon-links-row {
+    background-color: #008080; /* Changed from #003366 */
+    padding: 1rem 0;
+    border-radius: 4px;
+}
+
+.intranet-home .btn-intranet-icon {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    display: block;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+    .intranet-home .btn-intranet-icon:hover {
+        background-color: #006a6a; /* Changed from #004488 */
+    }
+
+.intranet-home .quick-links h5 {
+    border-bottom: 2px solid #008080; /* Changed from #003366 */
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    color: #008080; /* Changed from #003366 */
+}
+
+.intranet-home .quick-links a {
+    text-decoration: none;
+    color: #333;
+    line-height: 1.8;
+}
+
+    .intranet-home .quick-links a:hover {
+        text-decoration: underline;
+        color: #008080; /* Changed from #0056b3 */
+    }
+/* ==========================================================================
+   Intranet Home Page - Quick Link Cards
+   ========================================================================== */
+
+.quick-link-card {
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+    background-color: #f0f8ff;
+}
+
+    .quick-link-card:hover {
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transform: translateY(-5px);
+    }
+
+    .quick-link-card .card-header {
+        background-color: #008080; /* Changed from #003366 */
+        color: white;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .quick-link-card .card-body {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .quick-link-card .quick-link-item {
+        display: block;
+        padding: 12px 20px;
+        text-decoration: none;
+        color: #333;
+        border-bottom: 1px solid #f0f0f0;
+        transition: background-color 0.2s ease;
+    }
+
+        .quick-link-card .quick-link-item:last-child {
+            border-bottom: none;
+        }
+
+        .quick-link-card .quick-link-item:hover {
+            background-color: #f8f9fa;
+            color: #008080; /* Changed from #0056b3 */
+        }

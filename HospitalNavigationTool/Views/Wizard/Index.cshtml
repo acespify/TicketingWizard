@@ -1,0 +1,72 @@
+﻿@using Microsoft.AspNetCore.Authorization
+@* This line tells the View what kind of data (Model) it will receive from the Controller. *@
+@model HospitalNavigationTool.Models.Question
+@inject Microsoft.AspNetCore.Authorization.IAuthorizationService AuthorizationService
+
+@{
+    // This sets the title that will appear in the browser tab.
+    ViewData["Title"] = "Support Request Wizard";
+}
+
+<div class="wizard-container">
+
+    @if ((await AuthorizationService.AuthorizeAsync(User, "AdminOnly")).Succeeded)
+    {
+        <div class="test-end mb-3">
+            <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">Admin Dashboard</a>
+
+        </div>
+    }
+    <div class="text-center">
+
+        @* Display the question text in a large, prominent heading. *@
+        <h2 class="main-content-title">Support Request Wizard</h2>
+        <p class="lead mb-5">Please select the option that best describes your issue to be directed to the correct department.</p>
+    </div>
+
+    
+
+    @* This form will send the user's selection to our controller's "ProcessAnswer" action. *@
+    <form asp-controller="Wizard" asp-action="ProcessAnswer" method="post">
+
+        @* It's crucial to include the current question's ID as a hidden field.
+           This tells the controller which question the user is answering. *@
+        <input type="hidden" name="questionId" value="@Model.Id" />
+
+            <!-- Card Structure -->
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 col-lg-8">
+                    <div class="question-card-wrapper">
+                        <img src="@Model.ImageUrl" class="card-img-top" alt="Question visual aid"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x300/CCCCCC/FFFFFF?text=Image+Not+Found';" />
+                        <div class="question-card-body">
+                            <h3 class="question-text">@Model.Text</h3>
+                        </div>
+                    </div>
+
+
+                <!-- Answer Button Container -->
+                <!-- We loop through each answer option provided in the Model. -->
+                <div class="answer-buttons-container">
+                        @foreach (var answer in Model.Options)
+                        {
+                            @* Each answer is a button inside a card. Clicking the button submits the form.
+                            The 'name' must be "selectedAnswerId" to match the parameter in the ProcessAnswer method.
+                            The 'value' is the unique ID of the answer being displayed. *@
+                            <button type="submit" name="selectedAnswerId" value="@answer.Id" class="btn btn-outline-primary w-100 h-100">                                
+                                   @answer.Text              
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        @if (Model.Id != 1)
+        {
+            <div class="text-center my-3">
+                <a asp-controller="Wizard" asp-action="Index" asp-route-id="1" class="wizard-reset-link">Clicked wrong? Start Over</a>
+            </div>
+        }
+        
+    </form>
+</div>
+

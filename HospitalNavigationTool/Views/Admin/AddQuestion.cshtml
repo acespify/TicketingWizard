@@ -1,0 +1,100 @@
+﻿@model HospitalNavigationTool.Models.Question
+
+@{
+    ViewData["Title"] = "Add New Question";
+}
+
+<div class="admin-container">
+    <h2 class="main-content-title">Add New Question</h2>
+    <p class="lead mb-4">Create a new question and its answers for the wizard.</p>
+
+    <div class="card admin-card">
+        <div class="card-body">
+            <form asp-action="AddQuestion" method="post">
+                @Html.AntiForgeryToken()
+
+                @* --- Question Fields --- *@
+                <div class="mb-3">
+                    <label asp-for="Text" class="form-label">Question Text</label>
+                    <input asp-for="Text" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ImageUrl" class="form-label">Image URL</label>
+                    <input asp-for="ImageUrl" class="form-control" placeholder="https://placehold.co/600x300/..." />
+                </div>
+
+                <hr />
+
+                @* --- Answers Management Section --- *@
+                <h4 class="mb-3">Answers</h4>
+                <div id="answers-container">
+                    @* This section will be populated by JavaScript *@
+                </div>
+                <button type="button" id="add-answer" class="btn btn-info btn-sm mb-4">Add New Answer</button>
+
+                <hr />
+
+                @* --- Form Actions --- *@
+                <button type="submit" class="btn btn-success">Create Question</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@* This section adds the JavaScript needed for dynamic fields *@
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            let answersContainer = document.getElementById('answers-container');
+
+            document.getElementById('add-answer').addEventListener('click', function () {
+                let index = answersContainer.getElementsByClassName('answer-group').length;
+
+                let newAnswerHtml = `
+                    <div class="answer-group row mb-3">
+                        <input type="hidden" name="Options[${index}].Id" value="0" />
+                        <div class="col-md-5">
+                            <label class="form-label">Answer Text</label>
+                            <input name="Options[${index}].Text" class="form-control" required />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Next Question ID</label>
+                            <input name="Options[${index}].NextQuestionId" type="number" class="form-control" value="0" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Department (if final)</label>
+                            <input name="Options[${index}].Department" class="form-control" />
+                        </div>
+                        <div class="col-md-1 d-flex align-items-end">
+                            <button type="button" class="btn btn-danger btn-sm remove-answer">X</button>
+                        </div>
+                    </div>`;
+
+                answersContainer.insertAdjacentHTML('beforeend', newAnswerHtml);
+            });
+
+            answersContainer.addEventListener('click', function (e) {
+                if (e.target && e.target.classList.contains('remove-answer')) {
+                    e.target.closest('.answer-group').remove();
+                    reindexAnswers();
+                }
+            });
+
+            function reindexAnswers() {
+                let answerGroups = answersContainer.getElementsByClassName('answer-group');
+                for (let i = 0; i < answerGroups.length; i++) {
+                    let group = answerGroups[i];
+                    group.querySelectorAll('input, select').forEach(input => {
+                        let name = input.getAttribute('name');
+                        if (name) {
+                            let newName = name.replace(/\[\d+\]/, `[${i}]`);
+                            input.setAttribute('name', newName);
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+}
